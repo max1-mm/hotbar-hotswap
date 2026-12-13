@@ -9,7 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 
 /**
  * Client-only mod: swaps the selected hotbar slot with the inventory slot
@@ -31,7 +31,7 @@ public class HotswapClient implements ClientModInitializer {
         // Shows up in Options > Controls > Key Binds, fully rebindable.
         swapKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.hotswap.swap",
-                InputConstants.Type.KEYSYM,
+                InputConstants.Type.KEYBOARD,
                 InputConstants.KEY_R,
                 category));
 
@@ -57,14 +57,14 @@ public class HotswapClient implements ClientModInitializer {
         // bottom row, directly above the hotbar), 36-44 = hotbar.
         int inventorySlot = 27 + hotbarIndex;
 
-        // ClickType.SWAP with the "button" set to a hotbar index swaps that
+        // ContainerInput.SWAP with the "button" set to a hotbar index swaps that
         // hotbar slot with the clicked slot. Same as hovering a slot and
         // pressing a number key. No inventory screen needed.
-        gameMode.handleInventoryMouseClick(
+        gameMode.handleContainerInput(
                 player.inventoryMenu.containerId,
                 inventorySlot,
                 hotbarIndex,
-                ClickType.SWAP,
+                ContainerInput.SWAP,
                 player);
     }
 }
