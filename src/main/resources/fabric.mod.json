@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "hotswap",
+  "version": "${version}",
+  "name": "Hotbar Hotswap",
+  "description": "Press a key to swap your selected hotbar slot with the inventory slot directly above it. Client-side only.",
+  "authors": [],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.hotswap.HotswapClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
